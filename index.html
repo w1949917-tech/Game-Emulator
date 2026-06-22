@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Emulator — Навигатор по мобильным играм</title>
+    <style>
+        body { font-family: sans-serif; background: #0a192f; color: #64ffda; text-align: center; padding: 20px; }
+        h1 { color: #fff; text-transform: uppercase; letter-spacing: 2px; }
+        .subtitle { margin-bottom: 30px; color: #8892b0; }
+        input { padding: 10px; width: 80%; border-radius: 5px; border: none; }
+        button { padding: 10px 20px; background: #64ffda; border: none; border-radius: 5px; cursor: pointer; }
+        #results { margin-top: 20px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>GAME EMULATOR</h1>
+    <div class="subtitle">Найди мобильные аналоги своих любимых ПК-игр. Поиск, ЛОР и информация.</div>
+    <input type="text" id="gameSearch" placeholder="Введи название игры...">
+    <button onclick="searchGame()">Искать</button>
+    <div id="results"></div>
+
+    <script>
+        async function searchGame() {
+            const query = document.getElementById('gameSearch').value;
+            
+            const res = await fetch(`https://api.rawg.io/api/games?search=${query}&key=${apiKey}`);
+            const data = await res.json();
+            const div = document.getElementById('results');
+            div.innerHTML = data.results.map(g => `<p><b>${g.name}</b></p>`).join('');
+        }
+    </script>
+</body>
+</html>
